@@ -1,0 +1,41 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      server:
+        webmvc:
+          routes:
+            - id: product
+              uri: ${PRODUCT_URL:http://localhost:8081}
+              predicates:
+                - Path=/api/products/**
+              filters:
+                - StripPrefix=1
+            - id: order
+              uri: ${ORDER_URL:http://localhost:8082}
+              predicates:
+                - Path=/api/orders/**
+              filters:
+                - StripPrefix=1
+            - id: payment
+              uri: ${PAYMENT_URL:http://localhost:8083}
+              predicates:
+                - Path=/api/payments/**
+              filters:
+                - StripPrefix=1
+            - id: notification
+              uri: ${NOTIFICATION_URL:http://localhost:8084}
+              predicates:
+                - Path=/api/notifications/**
+              filters:
+                - StripPrefix=1
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
